@@ -10,8 +10,8 @@ internal static class Program
 {
     private static void Main()
     {
-        Console.Title = "TF2 Revamped Loader";
-        Console.WriteLine("[TF2 Revamped] Waiting for TF2 (tf_win64)...");
+        Console.Title = "CheatCore Loader";
+        Console.WriteLine("[CheatCore] Waiting for TF2 (tf_win64)...");
 
         Process tf2 = null;
         while (tf2 == null)
@@ -23,14 +23,14 @@ internal static class Program
                 System.Threading.Thread.Sleep(1000);
         }
 
-        Console.WriteLine($"[TF2 Revamped] Found TF2 (PID: {tf2.Id}). Injecting...");
+        Console.WriteLine($"[CheatCore] Found TF2 (PID: {tf2.Id}). Injecting...");
 
         string cheatDir = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
         string cheatDll = Path.Combine(cheatDir, "TF2Revamped.CheatCore.dll");
 
         if (!File.Exists(cheatDll))
         {
-            Console.Error.WriteLine($"[TF2 Revamped] ERROR: Cheat DLL not found at: {cheatDll}");
+            Console.Error.WriteLine($"[CheatCore] ERROR: Cheat DLL not found at: {cheatDll}");
             Console.ReadKey();
             return;
         }
@@ -39,23 +39,23 @@ internal static class Program
         {
             RemoteHooking.Inject(
                 tf2.Id,
-                "TF2Revamped",
                 cheatDll,
+                null,
                 null
             );
-            Console.WriteLine("[TF2 Revamped] Injection successful! Cheat running inside TF2.");
-            Console.WriteLine("[TF2 Revamped] Press INSERT in-game to toggle menu.");
-            Console.WriteLine("[TF2 Revamped] Press END to panic (disable all features).");
+            Console.WriteLine("[CheatCore] Injection successful! Cheat running inside TF2.");
+            Console.WriteLine("[CheatCore] Press INSERT in-game to toggle menu.");
+            Console.WriteLine("[CheatCore] Press END to panic (disable all features).");
         }
         catch (Exception ex)
         {
-            Console.Error.WriteLine($"[TF2 Revamped] Injection failed: {ex.Message}");
+            Console.Error.WriteLine($"[CheatCore] Injection failed: {ex.Message}");
             Console.ReadKey();
             return;
         }
 
         tf2.WaitForExit();
-        Console.WriteLine("[TF2 Revamped] TF2 exited. Press any key to close...");
+        Console.WriteLine("[CheatCore] TF2 exited. Press any key to close...");
         Console.ReadKey();
     }
 }

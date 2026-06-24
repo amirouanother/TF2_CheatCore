@@ -55,7 +55,7 @@ public class CheatEngine : IDisposable
         _logicThread = new Thread(LogicLoop) { IsBackground = true };
         _logicThread.Start();
 
-        InGameConsole.Write("TF2 Revamped v2.0 loaded.");
+        InGameConsole.Write("CheatCore v1.0 loaded.");
     }
 
     private void LogicLoop()

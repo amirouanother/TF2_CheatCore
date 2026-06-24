@@ -25,7 +25,7 @@ public class EntryPoint
             try { _engine?.Dispose(); } catch { }
             NativeMethods.MessageBox(IntPtr.Zero,
                 $"Cheat initialization failed:\n{ex}",
-                "TF2 Revamped Error", 0);
+                "CheatCore Error", 0);
         }
     }
 }

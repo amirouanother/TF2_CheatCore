@@ -237,8 +237,8 @@ public class Renderer : IDisposable
         DrawFillRect(ox, oy, MENU_W, MENU_H, ColorToInt(22, 22, 34));
         DrawRect(ox, oy, MENU_W, MENU_H, 1, ColorToInt(60, 60, 85));
         DrawGradientRect(ox + 1, oy + 1, MENU_W - 2, HEADER_H, ColorToInt(40, 30, 60), ColorToInt(25, 25, 40));
-        DrawText("TF2 Revamped", ox + 16, oy + 8, ColorToInt(200, 180, 255));
-        DrawText("v2.0 - Internal", ox + 16, oy + 28, ColorToInt(120, 120, 150));
+        DrawText("CheatCore", ox + 16, oy + 8, ColorToInt(200, 180, 255));
+        DrawText("v1.0 - Internal", ox + 16, oy + 28, ColorToInt(120, 120, 150));
 
         float tabY = oy + HEADER_H + 2;
         DrawFillRect(ox + 2, tabY, MENU_W - 4, TAB_H, ColorToInt(18, 18, 28));
@@ -272,7 +272,7 @@ public class Renderer : IDisposable
 
         float sy = oy + MENU_H - 22;
         DrawFillRect(ox + 1, sy, MENU_W - 2, 21, ColorToInt(16, 16, 24));
-        DrawText("TF2 Revamped v2.0 - Running", ox + 10, sy + 3, ColorToInt(150, 150, 150));
+        DrawText("CheatCore v1.0 - Running", ox + 10, sy + 3, ColorToInt(150, 150, 150));
         DrawText("INSERT: Menu | END: Panic", ox + MENU_W - 200, sy + 3, ColorToInt(200, 150, 150));
     }
 
